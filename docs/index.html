@@ -111,6 +111,12 @@ tr:last-child td{border-bottom:0}
 .arrows{display:flex;gap:8px}
 .arrows button{width:48px;height:48px;border-radius:50%;border:2px solid rgba(255,255,255,.5);background:transparent;color:#fff;font-size:20px;cursor:pointer}
 .arrows button:hover{background:var(--gold);color:var(--pu3);border-color:var(--gold)}
+.shot{scroll-snap-align:start;margin:0;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.18);background:var(--pu3);display:flex;flex-direction:column}
+.shot .ph{position:relative;aspect-ratio:1;background:#120220;display:grid;place-items:center}
+.shot img{width:100%;height:100%;object-fit:contain}
+.shot span{position:absolute;top:12px;left:12px;font:800 13px Montserrat,sans-serif;padding:5px 11px;border-radius:999px;background:rgba(0,0,0,.65);color:#fff}
+.shot span.af{left:auto;right:12px;background:var(--gold);color:var(--pu3)}
+.shot figcaption{padding:12px 14px;font-weight:700;font-size:15px}
 .sample{font-size:13px;color:var(--soft);margin-top:10px}
 .fig{position:relative;min-height:360px;border-radius:20px;background:var(--card);border:1px solid var(--line);overflow:hidden}
 .fig svg{position:absolute;inset:0;width:100%;height:100%}
@@ -219,10 +225,9 @@ footer p{margin:0 0 4px;color:var(--soft)}
 </div></section>
 
 <section class="band" id="gallery"><div class="in">
-  <div class="head"><div><h2>Before &amp; after</h2><p class="lead">Every vehicle gets photographed before and after, with your permission.</p></div>
+  <div class="head"><div><h2>Before &amp; after</h2><p class="lead">Real results, from stained seats to like-new.</p></div>
     <div class="arrows"><button type="button" id="prev" aria-label="Previous photos">‹</button><button type="button" id="next" aria-label="Next photos">›</button></div></div>
   <div class="gal" id="gal" tabindex="0" aria-label="Before and after gallery"></div>
-  <p class="sample">Illustrations shown until our first customer photos are posted.</p>
 </div></section>
 
 <section class="band lt" id="area"><div class="in two">
@@ -356,16 +361,9 @@ $('packs').addEventListener('click',e=>{const b=e.target.closest('[data-book]');
 
 $('addTable').innerHTML=C.addons.map(a=>`<tr><td>${a[0]}</td><td>${range(a[1],a[2])}</td></tr>`).join('');
 
-/* gallery placeholders */
-const shots=[['Silver detail · pickup truck','#7a6a55','#5b1a9e'],['Gold detail · family SUV','#6e6458','#2b2f8f'],['Interior shampoo · sedan','#8a7660','#8a1a6e'],['Headlight restoration','#77705f','#1d5f8a'],['Mud removal · ranch truck','#6b5a43','#a01f1f']];
-const car=(c,clean)=>`<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<rect width="300" height="400" fill="${clean?'#2a0447':'#3b3530'}"/><rect y="290" width="300" height="110" fill="${clean?'#1c0233':'#2c2621'}"/>
-<g transform="translate(20 170)"><path d="M10 110 L20 70 Q30 50 60 48 L95 20 Q110 8 140 8 L190 8 Q215 8 230 28 L250 52 Q262 56 262 74 L262 110 Z" fill="${clean?c:'#6a5e50'}"/>
-<path d="M102 26 L135 16 L185 16 Q205 16 215 34 L225 50 L100 52 Z" fill="${clean?'#cfe6ff':'#8e8577'}" opacity=".85"/>
-<path d="M20 74 Q140 60 258 70" stroke="${clean?'#fff':'#7d7062'}" stroke-width="3" fill="none" opacity="${clean?.7:.3}"/>
-<circle cx="70" cy="112" r="24" fill="#111"/><circle cx="70" cy="112" r="11" fill="${clean?'#ddd':'#555'}"/><circle cx="208" cy="112" r="24" fill="#111"/><circle cx="208" cy="112" r="11" fill="${clean?'#ddd':'#555'}"/>
-${clean?'<path d="M60 40 l4 -12 l4 12 l12 4 l-12 4 l-4 12 l-4 -12 l-12 -4z" fill="#ffd21f"/><path d="M230 10 l3 -8 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3z" fill="#fff"/>':'<g fill="#4a3b2a" opacity=".8"><circle cx="40" cy="100" r="9"/><circle cx="120" cy="104" r="12"/><circle cx="170" cy="96" r="7"/><circle cx="240" cy="100" r="10"/><circle cx="90" cy="84" r="6"/></g>'}</g></svg>`;
-$('gal').innerHTML=shots.map(s=>`<div class="pair"><figure>${car(s[2],0)}<span>Before</span></figure><figure class="af">${car(s[2],1)}<span>After</span></figure><figcaption>${s[0]}</figcaption></div>`).join('');
+/* gallery: add a photo by adding a line here and putting the file in gallery/ */
+const shots=[['gallery/ba1.jpg','Cloth seat stain removal',1],['gallery/ba2.jpg','Front seats deep clean · sedan',0],['gallery/ba3.jpg','Seats, door panel & console deep clean · SUV',0]];
+$('gal').innerHTML=shots.map(s=>`<figure class="shot"><div class="ph"><img src="${s[0]}" alt="Before and after: ${s[1]}" loading="lazy">${s[2]?'<span>Before</span><span class="af">After</span>':''}</div><figcaption>${s[1]}</figcaption></figure>`).join('');
 const step=d=>{const g=$('gal'),w=g.firstElementChild.getBoundingClientRect().width+20;g.scrollBy({left:d*w,behavior:'smooth'})};
 $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
 $('gal').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
