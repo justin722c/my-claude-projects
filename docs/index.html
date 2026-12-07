@@ -14,7 +14,7 @@
 <link rel="icon" href="logo-sm.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Montserrat:ital,wght@0,500;0,700;0,800;1,800;1,900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"AutoWash","name":"Iron Horse Services – Car Detailing","foundingDate":"2010","url":"https://ironhorsedetailingtx.com/","image":"https://ironhorsedetailingtx.com/logo.jpg","address":{"@type":"PostalAddress","addressLocality":"Edgewood","addressRegion":"TX","addressCountry":"US"},"areaServed":["Edgewood","Wills Point","Canton","Grand Saline","Fruitvale","Van","Terrell"],"priceRange":"$75–$300","telephone":"+1-903-555-0142"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"AutoWash","name":"Iron Horse Services – Car Detailing","foundingDate":"2010","url":"https://ironhorsedetailingtx.com/","image":"https://ironhorsedetailingtx.com/logo.jpg","address":{"@type":"PostalAddress","addressLocality":"Edgewood","addressRegion":"TX","addressCountry":"US"},"areaServed":["Edgewood","Wills Point","Canton","Grand Saline","Fruitvale","Van","Terrell"],"priceRange":"$75–$300","telephone":"+1-214-263-3964"}</script>
 <style>
 /* VOICE occasion: a proud hometown shop's poster, glossy and friendly
    IDEA the logo come to life: purple paint, gold pinstripe swooshes, sparkles and soap foam
@@ -252,7 +252,7 @@ footer p{margin:0 0 4px;color:var(--soft)}
       <div class="stars" aria-hidden="true">★★★★★</div>
       <h3>Be one of our first reviews</h3>
       <p style="margin:0;color:var(--mute)">We're new to detailing and earning our stars one vehicle at a time. Tell your neighbors how we did.</p>
-      <div class="cta"><a class="btn gold" id="fbRev" href="#">Review us on Facebook</a><a class="btn ghost" id="gRev" href="#">Review us on Google</a></div>
+      <div class="cta" id="revCta"><a class="btn gold" id="fbRev" href="#">Review us on Facebook</a><a class="btn ghost" id="gRev" href="#">Review us on Google</a></div>
     </div>
     <div class="box maint">
       <h3>Keep that shine</h3>
@@ -281,7 +281,7 @@ footer p{margin:0 0 4px;color:var(--soft)}
       <button class="btn gold" type="submit" style="justify-self:start">Get my booking message</button>
       <div class="out" id="out" aria-live="polite">
         <h3>Your booking message is ready</h3>
-        <p style="margin:6px 0 0">Send it to us by text or Facebook and we'll confirm your time. <span id="picNote"></span></p>
+        <p style="margin:6px 0 0">Text it to us and we'll confirm your time. <span id="picNote"></span></p>
         <pre id="msg"></pre>
         <div class="cta"><a class="btn gold" id="sms" href="#">Text it to us</a><button class="btn ghost" type="button" id="cp">Copy message</button><a class="btn ghost" id="fbMsg" href="#">Message us on Facebook</a></div>
         <p class="sample" style="color:var(--mute)" id="txtNum"></p>
@@ -307,7 +307,7 @@ footer p{margin:0 0 4px;color:var(--soft)}
   <div><h4>Service area</h4><p id="fArea"></p><h4 style="margin-top:14px">Hours</h4><p id="fHrs"></p></div>
   <div><a class="btn gold" href="#book">Book your detail</a></div>
 </div>
-<p class="copy">Phone number, hours and social links shown are placeholders to be replaced with the business's own. © Iron Horse Services.</p>
+<p class="copy">© Iron Horse Services · Edgewood, Texas</p>
 </footer>
 
 <div class="bar"><a class="btn ghost" id="barCall" href="#">Call</a><a class="btn gold" href="#book">Book now</a></div>
@@ -316,9 +316,9 @@ footer p{margin:0 0 4px;color:var(--soft)}
 {
 /* ===== EDIT EVERYTHING HERE ===== */
 const C={
-  phone:'(903) 555-0142', phoneRaw:'+19035550142',
-  facebook:'https://www.facebook.com/', googleReview:'https://www.google.com/maps',
-  hours:'Mon–Sat, 8 am–6 pm',
+  phone:'(214) 263-3964', phoneRaw:'+12142633964',
+  facebook:'', googleReview:'', // paste links here when the pages exist; buttons stay hidden while empty
+  hours:'By appointment. Call or text to book.',
   model:'mobile', // 'mobile' | 'dropoff' | 'both'
   specialActive:true, specialPackage:'silver',
   sizes:[{id:'car',label:'Car'},{id:'truck',label:'Truck or small SUV'},{id:'large',label:'Large SUV or oversized truck'}],
@@ -400,8 +400,9 @@ const tel='tel:'+C.phoneRaw,sms='sms:'+C.phoneRaw;
 for(const id of ['call','barCall'])$(id).href=tel;
 $('call').textContent='Call '+C.phone;$('text').href=sms;
 $('phTxt').textContent=C.phone;$('fPh').textContent=C.phone;
-for(const id of ['fFb','fbRev','fbMsg'])$(id).href=C.facebook;
-$('gRev').href=C.googleReview;$('fHrs').textContent=C.hours;
+for(const id of ['fFb','fbRev','fbMsg']){if(C.facebook)$(id).href=C.facebook;else $(id).remove()}
+if(C.googleReview)$('gRev').href=C.googleReview;else $('gRev').remove();
+if(!C.facebook&&!C.googleReview)$('revCta').innerHTML='<a class="btn gold" href="#book">Book your first detail</a>';$('fHrs').textContent=C.hours;
 $('fArea').textContent=C.towns.map(t=>t[0]).join(', ')+' and surrounding areas';
 
 /* form + estimate */
